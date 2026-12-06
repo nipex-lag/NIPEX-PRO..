@@ -2,17 +2,56 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Get a Free Key | NIPEX LAG</title>
 <style>
 :root{--bg:#060608;--card:#101015;--text:#f5f5f7;--muted:#858592;--gold:#e9c46a}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:20px;display:flex;align-items:center;justify-content:center;background:radial-gradient(650px 320px at 50% -5%,rgba(255,255,255,.07),transparent 70%),var(--bg);color:var(--text);font-family:Arial,sans-serif}.container{width:100%;max-width:420px;text-align:center;animation:up .5s ease}@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.logo{width:82px;height:82px;border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;background:linear-gradient(145deg,#fff1c9,var(--gold));color:#17110a;font-size:36px;font-weight:900;box-shadow:0 0 0 6px #e9c46a12}h1{font-size:30px;margin:0 0 10px}.sub{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 28px}.card{background:linear-gradient(180deg,#15151a,var(--card));border:1px solid #ffffff12;border-radius:24px;padding:28px;text-align:left;box-shadow:0 24px 60px #0009}.step{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:bold;margin-bottom:12px}h2{font-size:19px;margin:0 0 10px}.copy{font-size:14px;line-height:1.7;color:var(--muted);margin:0 0 20px}.notice{padding:13px;border-radius:13px;background:#e9c46a0c;border:1px solid #e9c46a33;color:#b39d65;font-size:12px;line-height:1.6;margin-bottom:20px}.btn{display:block;width:100%;border:0;border-radius:13px;padding:16px;margin-top:10px;font-size:14px;font-weight:800;cursor:pointer;background:linear-gradient(180deg,#fff3cf,var(--gold));color:#17110a}.btn.secondary{background:#171922;color:#f5f5f7;border:1px solid #ffffff20}.hidden{display:none!important}.foot{color:#444;font-size:10px;letter-spacing:2px;margin-top:18px}
-</style></head><body><main class="container"><div class="logo">N</div><h1>Get a Free Key</h1><p class="sub">Complete the step below, return here, then generate your daily access key.</p><section class="card"><div class="step">STEP 1 OF 1</div><h2>Complete the Step</h2><p class="copy">Tap the button to open the partner page. When you finish, return to this page in the same browser tab.</p><div class="notice">Security note: this GitHub Pages flow can guide users through the step, but it cannot independently prove that a third-party step was completed. Do not treat this as tamper-proof verification.</div><button class="btn" id="stepBtn">Continue to Step →</button><button class="btn secondary hidden" id="keyBtn">I Have Returned — Generate Key</button><p class="copy" id="hint" style="margin:14px 0 0;text-align:center">Device ID: loading…</p></section><div class="foot">© NIPEX LAG</div></main>
+</style></head><body><main class="container"><div class="logo">N</div><h1>Get a Free Key</h1><p class="sub">Complete the partner step. You will be redirected directly to your daily access key.</p><section class="card"><div class="step">STEP 1 OF 1</div><h2>Complete the Step</h2><p class="copy">Tap Continue. After the partner step is completed, VPLink should redirect you directly to your key.</p><div class="notice">Security note: this GitHub Pages flow can guide users through the step, but it cannot independently prove that a third-party step was completed. Do not treat this as tamper-proof verification.</div><button class="btn" id="stepBtn">Continue to Step →</button><p class="copy" id="hint" style="margin:14px 0 0;text-align:center">Device ID: loading…</p></section><div class="foot">© NIPEX LAG</div></main>
 <script>
-const PARTNER_URL='https://vplink.in/TEST';
-const params=new URLSearchParams(location.search);
-const deviceId=params.get('deviceId')||'';
-const bucket=params.get('bucket')||'';
-const windowStart=Number(bucket);
-const windowValid=Number.isFinite(windowStart)&&windowStart>0&&Date.now()>=windowStart&&Date.now()<windowStart+86400000;
-const hint=document.getElementById('hint');
-const stepBtn=document.getElementById('stepBtn');
-const keyBtn=document.getElementById('keyBtn');
-if(!/^D-[a-f0-9]{16}$/.test(deviceId)||!windowValid){hint.textContent='This 24-hour Device ID has expired. Open Get Key in the app again.';stepBtn.disabled=true;stepBtn.textContent='SESSION EXPIRED';}
-else{hint.textContent='DEVICE ID: '+deviceId+' • VALID FOR 24 HOURS';const flowKey='nipex_step_'+deviceId+'_'+bucket;if(sessionStorage.getItem(flowKey)==='started')keyBtn.classList.remove('hidden');stepBtn.addEventListener('click',()=>{sessionStorage.setItem(flowKey,'started');location.href=PARTNER_URL;});keyBtn.addEventListener('click',()=>{if(Date.now()>=windowStart+86400000){hint.textContent='Device ID expired. Return to the app and tap Get Key again.';return;}location.href='index.html?source=official&deviceId='+encodeURIComponent(deviceId)+'&bucket='+encodeURIComponent(bucket);});}
+/*
+  VPLink must be configured to forward the incoming query parameters
+  to its final destination:
+  https://nipex-lag.github.io/NIPEX-PRO../index.html?source=official
+
+  Required forwarded parameters: deviceId, bucket
+*/
+const PARTNER_URL = 'https://vplink.in/NIPEX-KEY';
+const params = new URLSearchParams(location.search);
+const deviceId = params.get('deviceId') || '';
+const bucketText = params.get('bucket') || '';
+const bucket = Number(bucketText);
+const WINDOW_MS = 24 * 60 * 60 * 1000;
+
+const hint = document.getElementById('hint');
+const stepBtn = document.getElementById('stepBtn');
+const keyBtn = document.getElementById('keyBtn');
+
+function validSession() {
+  return /^D-[a-f0-9]{16}$/.test(deviceId) &&
+    Number.isFinite(bucket) &&
+    bucket > 0 &&
+    Date.now() >= bucket &&
+    Date.now() < bucket + WINDOW_MS;
+}
+
+if (!validSession()) {
+  hint.textContent = 'Invalid or expired Device ID session. Reopen GET KEY from the app.';
+  stepBtn.disabled = true;
+  stepBtn.textContent = 'SESSION EXPIRED';
+  keyBtn.classList.add('hidden');
+} else {
+  hint.textContent = 'DEVICE ID: ' + deviceId + ' • VALID FOR 24 HOURS';
+  keyBtn.classList.add('hidden');
+
+  stepBtn.addEventListener('click', () => {
+    if (!validSession()) {
+      hint.textContent = 'Device ID expired. Reopen GET KEY from the app.';
+      return;
+    }
+
+    // Pass this user's real Device ID and 24-hour bucket to VPLink.
+    // VPLink must preserve/forward these parameters to its destination.
+    const partner = new URL(PARTNER_URL);
+    partner.searchParams.set('source', 'official');
+    partner.searchParams.set('deviceId', deviceId);
+    partner.searchParams.set('bucket', String(bucket));
+    location.href = partner.toString();
+  });
+}
 </script></body></html>
