@@ -173,16 +173,23 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .cz-ico{aspect-ratio:1;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:8px}
 .cz-ico img{max-width:100%;max-height:100%;object-fit:contain;image-rendering:pixelated}
 .cz-ico.sel{border-color:var(--cyan);box-shadow:0 0 14px rgba(61,225,255,.4)}
+.tgt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tgt-item{padding:14px 6px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);text-align:center;cursor:pointer;color:var(--muted)}
+.tgt-item b{display:block;font-size:12px;font-weight:900;color:#e9edf5;letter-spacing:.3px}
+.tgt-item small{display:inline-block;margin-top:8px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.06);font-size:9px;font-weight:900;letter-spacing:1.2px}
+.tgt-item.active{border-color:var(--cyan);background:rgba(61,225,255,.08);box-shadow:0 0 18px rgba(61,225,255,.28)}
+.tgt-item.active small{color:var(--cyan);background:rgba(61,225,255,.14)}
+.tgt-item.active small::before{content:'\2713 '}
 </style>
 </head>
 <body>
 
 <header class="top"><div class="top-in">
   <div class="brand">
-    <div class="logo"><div class="logo-in"><img src="https://basepic.com/dF25ypxJ/1000495632.png" alt="NIPEX LAG" onerror="this.style.display='none';this.parentElement.textContent='FP';"></div></div>
-    <div><div class="brand-name">NIPEX LAG</div><div class="brand-sub">CONTROL STUDIO</div></div>
+    <div class="logo"><div class="logo-in"><img src="https://instasize.com/api/image/66496b27378c9b36348b207a5021b859b76f4d811e640e87e506fb70f1e1135b.png" alt="FARAZPLAYZ" onerror="this.style.display='none';this.parentElement.textContent='FP';"></div></div>
+    <div><div class="brand-name">FARAZPLAYZ</div><div class="brand-sub">CONTROL STUDIO</div></div>
   </div>
-  <div class="live"><i></i>VERSION 1.0</div>
+  <div class="live"><i></i>BUILD 01</div>
 </div></header>
 
 <!-- ============ OVERVIEW ============ -->
@@ -206,6 +213,13 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
     <button class="btn start" onclick="safeCall('startService')"><svg viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>START</button>
     <button class="btn stop" onclick="safeCall('stopService')"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>STOP</button>
   </div>
+
+  <div class="label"><span>VPN ROUTING TARGET</span><b>SELECT GAME</b></div>
+  <section class="card" style="padding:14px"><div class="tgt" id="tgt">
+    <div class="tgt-item" onclick="setTarget(0)"><b>Free Fire</b><small>FF NORMAL</small></div>
+    <div class="tgt-item" onclick="setTarget(1)"><b>Free Fire MAX</b><small>FF MAX</small></div>
+    <div class="tgt-item" onclick="setTarget(2)"><b>Free Fire India</b><small>FF INDIA</small></div>
+  </div></section>
 
   <div class="label"><span>ACCESS</span><b>TAP TO GRANT</b></div>
   <div class="tiles">
@@ -424,7 +438,10 @@ function stepVal(id,step,key,tag,unit){
 
 /* ===== Customize: icons ===== */
 /* Add every new icon filename here. The SAME file must exist in the APK assets/icons/ folder and in the GitHub repo icons/ folder. */
-var ICONS=['rex_cold.png','rex_eye_alt.png','rex_runner_start.png',
+var ICONS=[
+  'rex_cold.png',
+  'rex_eye_alt.png',
+  'rex_runner_start.png',
   'icons8_angry_eye_100.png',
   'icons8_arryn_house_100.png',
   'icons8_attitude_64.png',
@@ -444,7 +461,78 @@ var ICONS=['rex_cold.png','rex_eye_alt.png','rex_runner_start.png',
   'icons8_demon_64.png',
   'icons8_devil_64_1.png',
   'icons8_devil_64.png',
-  'icons8_dont_starve_together_128.png'];
+  'icons8_dont_starve_together_128.png',
+  'icons8_dragon_32.png',
+  'icons8_escape_64.png',
+  'icons8_explosion_100.png',
+  'icons8_eye_100.png',
+  'icons8_eye_protection_64.png',
+  'icons8_futurama_professor_farnsworth_100.png',
+  'icons8_gas_100.png',
+  'icons8_goalkeeper_96.png',
+  'icons8_glasses_100.png',
+  'icons8_illuminati_symbol_96.png',
+  'icons8_gorilla_64.png',
+  'icons8_gorilla_100.png',
+  'icons8_king_66.png',
+  'icons8_logan_paul_maverick_100.png',
+  'icons8_monarch_100.png',
+  'icons8_mask_66.png',
+  'icons8_pubg_64.png',
+  'icons8_slender_man_100.png',
+  'icons8_spartan_helmet_100.png',
+  'icons8_spawn_96.png',
+  'icons8_spider_man_new_128.png',
+  'icons8_spider_man_old_128.png',
+  'icons8_spy_100_1.png',
+  'icons8_the_dragon_team_100.png',
+  'icons8_third_eye_symbol_50.png',
+  'icons8_trollface_100.png',
+  'icons8_ufo_100.png',
+  'icons8_ufo_66.png',
+  'icons8_year_of_dragon_48.png',
+  'icons8_year_of_dragon_64.png',
+  'icons8_year_of_ox_100.png',
+  'rex_ai.png',
+  'rex_artifact.png',
+  'rex_bug.png',
+  'rex_chinese.png',
+  'rex_cool_alt.png',
+  'rex_devil_alt.png',
+  'rex_exercise.png',
+  'rex_explosion.png',
+  'rex_faint.png',
+  'rex_falling.png',
+  'rex_fire.png',
+  'rex_freeze_alt.png',
+  'rex_gamepad.png',
+  'rex_ghost_alt.png',
+  'rex_grenade.png',
+  'rex_iceberg.png',
+  'rex_gun_icon.png',
+  'rex_invisible.png',
+  'rex_look.png',
+  'rex_mines.png',
+  'rex_lucifer.png',
+  'rex_knight.png',
+  'rex_luck.png',
+  'rex_poison.png',
+  'rex_running.png',
+  'rex_sad_ghost.png',
+  'rex_portal_alt.png',
+  'rex_skull.png',
+  'rex_slippery.png',
+  'rex_slow_run.png',
+  'rex_smg.png',
+  'rex_sniper.png',
+  'rex_snowflake.png',
+  'rex_street_view.png',
+  'rex_teleport_alt.png',
+  'rex_track.png',
+  'rex_tree_alt.png',
+  'rex_tuxedo.png',
+  'rex_viking.png'
+];
 var ICON_DEFAULTS={Freeze:'rex_cold.png',Ghost:'rex_eye_alt.png',Teleport:'rex_runner_start.png'};
 var iconState={Freeze:ICON_DEFAULTS.Freeze,Ghost:ICON_DEFAULTS.Ghost,Teleport:ICON_DEFAULTS.Teleport};
 var czSlot='Freeze';
@@ -477,6 +565,13 @@ function czLoad(){
   czRender();
 }
 czRender();czLoad();
+
+/* ===== VPN routing target ===== */
+var curTarget=0;
+function renderTarget(){var n=document.querySelectorAll('#tgt .tgt-item');for(var i=0;i<n.length;i++)n[i].classList.toggle('active',i===curTarget)}
+function setTarget(i){safeCall('playSound');var ok=safeCall('setTarget',i);if(ok===false)return;curTarget=i;renderTarget()}
+function loadTarget(){var v=safeCall('getTarget');if(typeof v==='number'&&v>=0&&v<=2)curTarget=v;renderTarget()}
+renderTarget();loadTarget();
 </script>
 </body>
 </html>
