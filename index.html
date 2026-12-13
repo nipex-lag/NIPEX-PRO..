@@ -283,4 +283,295 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
       <div><div class="f-title">Freeze</div><div class="f-desc">Configure the Freeze control appearance.</div></div></div>
       <span class="arrow" id="arr1">▲</span>
     </div>
-    <
+    <div class="acc-body" id="acc1">
+      <div class="box"><div class="box-head"><span>Button Size</span><span class="val" id="tag-s1">70 dp</span></div>
+        <div class="rr"><button class="step" onclick="stepVal('sl1',-5,'size_freeze','tag-s1',' dp')">−</button><input type="range" id="sl1" min="30" max="200" value="70" oninput="onSettingChange('size_freeze',this.value,'tag-s1',' dp')"><button class="step" onclick="stepVal('sl1',5,'size_freeze','tag-s1',' dp')">+</button></div></div>
+      <div class="box"><div class="box-head"><span>Opacity</span><span class="val" id="tag-s2">100%</span></div>
+        <div class="rr"><button class="step" onclick="stepVal('sl2',-5,'opacity_freeze','tag-s2','%')">−</button><input type="range" id="sl2" min="20" max="100" value="100" oninput="onSettingChange('opacity_freeze',this.value,'tag-s2','%')"><button class="step" onclick="stepVal('sl2',5,'opacity_freeze','tag-s2','%')">+</button></div></div>
+      <div class="tog"><span>Show Freeze Control</span><div class="switch active" id="sw-show-freeze" onclick="toggleSettingSwitch(this,'show_freeze')"></div></div>
+      <div class="tog"><span>Sound Effects</span><div class="switch active" id="sw-sound" onclick="toggleSettingSwitch(this,'sound_enabled')"></div></div>
+    </div>
+  </section>
+
+  <section class="card standard-item">
+    <div class="acc-head" onclick="toggleAcc('acc2','arr2')">
+      <div class="acc-l"><div class="f-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div>
+      <div><div class="f-title">Ghost</div><div class="f-desc">Configure the Ghost control appearance.</div></div></div>
+      <span class="arrow" id="arr2">▼</span>
+    </div>
+    <div class="acc-body hidden" id="acc2">
+      <div class="box"><div class="box-head"><span>Button Size</span><span class="val" id="tag-s3">70 dp</span></div>
+        <div class="rr"><button class="step" onclick="stepVal('sl3',-5,'size_ghost','tag-s3',' dp')">−</button><input type="range" id="sl3" min="30" max="200" value="70" oninput="onSettingChange('size_ghost',this.value,'tag-s3',' dp')"><button class="step" onclick="stepVal('sl3',5,'size_ghost','tag-s3',' dp')">+</button></div></div>
+      <div class="box"><div class="box-head"><span>Opacity</span><span class="val" id="tag-s3-op">100%</span></div>
+        <div class="rr"><button class="step" onclick="stepVal('sl3-op',-5,'opacity_ghost','tag-s3-op','%')">−</button><input type="range" id="sl3-op" min="20" max="100" value="100" oninput="onSettingChange('opacity_ghost',this.value,'tag-s3-op','%')"><button class="step" onclick="stepVal('sl3-op',5,'opacity_ghost','tag-s3-op','%')">+</button></div></div>
+      <div class="tog"><span>Show Ghost Control</span><div class="switch active" id="sw-show-ghost" onclick="toggleSettingSwitch(this,'show_ghost')"></div></div>
+    </div>
+  </section>
+
+  <section class="card advanced-item">
+    <div class="acc-head" onclick="toggleAcc('acc3','arr3')">
+      <div class="acc-l"><div class="f-ico hot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16 8 14 14 8 16 10 10 16 8"/></svg></div>
+      <div><div class="f-title">Teleport</div><div class="f-desc">Configure the Teleport control appearance.</div></div></div>
+      <span class="arrow" id="arr3">▼</span>
+    </div>
+    <div class="acc-body hidden" id="acc3">
+      <div class="box"><div class="box-head"><span>Button Size</span><span class="val" id="tag-s4">70 dp</span></div>
+        <div class="rr"><button class="step" onclick="stepVal('sl4',-5,'size_teleport','tag-s4',' dp')">−</button><input type="range" id="sl4" min="30" max="200" value="70" oninput="onSettingChange('size_teleport',this.value,'tag-s4',' dp')"><button class="step" onclick="stepVal('sl4',5,'size_teleport','tag-s4',' dp')">+</button></div></div>
+      <div class="box"><div class="box-head"><span>Opacity</span><span class="val" id="tag-s4-op">100%</span></div>
+        <div class="rr"><button class="step" onclick="stepVal('sl4-op',-5,'opacity_teleport','tag-s4-op','%')">−</button><input type="range" id="sl4-op" min="20" max="100" value="100" oninput="onSettingChange('opacity_teleport',this.value,'tag-s4-op','%')"><button class="step" onclick="stepVal('sl4-op',5,'opacity_teleport','tag-s4-op','%')">+</button></div></div>
+      <div class="tog"><span>Show Teleport Control</span><div class="switch active" id="sw-show-teleport" onclick="toggleSettingSwitch(this,'show_teleport')"></div></div>
+    </div>
+  </section>
+
+
+  <section class="note">
+    <h3>IMPORTANT INFORMATION</h3>
+    <p>• Settings are applied through the connected Android application.</p>
+    <p>• Use the app responsibly and follow the game's rules and terms of service.</p>
+  </section>
+</main>
+
+<!-- ============ CUSTOMIZE ============ -->
+<main class="wrap hidden" id="tab-custom">
+  <div class="label"><span>FLOATING BUTTON ICONS</span><b>CUSTOMIZE</b></div>
+  <div class="cz-slots" id="cz-slots"></div>
+  <div class="label"><span>CHOOSE ICON</span><b id="cz-sel-name">--</b></div>
+  <div class="card"><div class="cz-grid" id="cz-grid"></div></div>
+</main>
+
+<!-- ============ DOCK ============ -->
+<nav class="dock"><div class="dock-in">
+  <div class="nav active" id="nav-home" onclick="switchTab(0)">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>OVERVIEW
+  </div>
+  <div class="nav" id="nav-settings" onclick="switchTab(1)">
+    <svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>CONTROLS
+  </div>
+  <div class="nav" id="nav-custom" onclick="switchTab(2)">
+    <svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>CUSTOMIZE
+  </div>
+</div></nav>
+
+<script>
+function safeCall(name){var args=Array.prototype.slice.call(arguments,1);try{if(window.AndroidApp&&typeof AndroidApp[name]==='function')return AndroidApp[name].apply(AndroidApp,args);console.warn('Android bridge method unavailable:',name)}catch(e){console.error(e)}}
+function $(id){return document.getElementById(id)}
+
+function switchTab(idx){
+  safeCall('playSound');
+  $('tab-home').classList.toggle('hidden',idx!==0);
+  $('tab-settings').classList.toggle('hidden',idx!==1);
+  $('nav-home').classList.toggle('active',idx===0);
+  $('nav-settings').classList.toggle('active',idx===1);
+  $('tab-custom').classList.toggle('hidden',idx!==2);
+  $('nav-custom').classList.toggle('active',idx===2);
+  window.scrollTo(0,0);
+}
+
+function updatePermissions(overlay,vpn,noti){
+  [['badge-overlay',overlay],['badge-vpn',vpn],['badge-noti',noti]].forEach(function(p){
+    var e=$(p[0]);if(!e)return;
+    var ok=(p[1]===true||p[1]===1||p[1]==='true'||p[1]==='1');
+    e.textContent=ok?'GRANTED':'NOT GRANTED';
+    e.className='status'+(ok?' granted':'');
+  });
+}
+
+function pingColor(v){return v<70?'var(--green)':v<120?'var(--amber)':'var(--red)'}
+function pingWord(v){return v<70?'GOOD':v<120?'AVERAGE':'POOR'}
+function updatePingData(last,min,avg,max,jitter,history){
+  last=Number(last);
+  var col=pingColor(last);
+  var t=$('tag-ping-status');if(t){t.textContent=last+' ms';t.style.color=col}
+  var n=$('g-num');if(n){n.textContent=last;n.style.color=col}
+  var f=$('g-fill');
+  if(f){var C=2*Math.PI*58,p=Math.max(0.04,Math.min(1,last/150));f.style.strokeDasharray=(C*p)+' '+C;f.style.stroke=col;f.style.color=col}
+  var q=$('tag-quality');
+  if(q){q.textContent=pingWord(last);q.style.color=col;q.style.borderColor=col;q.style.background='transparent'}
+  var set=function(id,v){var e=$(id);if(e)e.textContent=v};
+  set('val-min',min);set('val-avg',avg);set('val-max',max);set('val-jitter',jitter);
+  if(!Array.isArray(history)||history.length<1)return;
+  var box=$('hist-bars');if(!box)return;
+  var list=history.slice(-24),html='';
+  for(var i=0;i<list.length;i++){var v=Number(list[i]);var h=Math.max(8,Math.min(100,v/150*100));html+='<i style="height:'+h+'%;background:'+pingColor(v)+'"></i>'}
+  box.innerHTML=html;
+}
+
+function updateSystemData(cpuTemp,cpuUsage,ramUsage,batTemp){
+  var set=function(id,v){var e=$(id);if(e)e.textContent=v};
+  set('val-cpu-temp',cpuTemp+'°C');set('val-cpu-usage',cpuUsage+'%');set('val-ram-usage',ramUsage+' MB');set('val-bat-temp',batTemp+'°C');
+  var bars=document.querySelectorAll('#load-bars-grid i'),pct=Math.max(0,Math.min(100,Number(cpuUsage)||0)),count=Math.ceil(pct/100*bars.length);
+  for(var i=0;i<bars.length;i++)bars[i].classList.toggle('on',i<count);
+  var t=$('tag-sys-status');
+  if(t){var c=Number(cpuTemp);var col=c>48?'var(--red)':c>40?'var(--amber)':'var(--green)';t.textContent=c>48?'HOT':c>40?'WARM':'NORMAL';t.style.color=col;t.style.borderColor=col;t.style.background='transparent'}
+}
+
+var __settingDebounce={};
+function scheduleSettingCommit(key,val){clearTimeout(__settingDebounce[key]);__settingDebounce[key]=setTimeout(function(){safeCall('updateSetting',key,val)},180)}
+function onSettingChange(key,val,tagId,unit){
+  var tag=$(tagId);if(tag)tag.textContent=val+unit;
+  if(key.indexOf('size_')===0||key.indexOf('opacity_')===0)scheduleSettingCommit(key,String(val));
+  else safeCall('updateSetting',key,String(val));
+}
+function toggleSettingSwitch(el,key){safeCall('playSound');el.classList.toggle('active');safeCall('updateSetting',key,String(el.classList.contains('active')))}
+function setSwitchState(id,active){var e=$(id);if(e)e.classList.toggle('active',!!active)}
+function setSliderValue(id,val,tagId,unit){var e=$(id),t=$(tagId);if(e)e.value=val;if(t)t.textContent=val+unit}
+function loadSettingsFromAndroid(showF,sizeF,opF,sound,showG,sizeG,opG,showT,sizeT,opT,lockPos,sizeBar,opacityBar){
+  setSwitchState('sw-show-freeze',showF);setSwitchState('sw-sound',sound);setSwitchState('sw-show-ghost',showG);setSwitchState('sw-show-teleport',showT);setSwitchState('sw-lock-position',lockPos);
+  setSliderValue('sl1',sizeF,'tag-s1',' dp');setSliderValue('sl2',opF,'tag-s2','%');
+  setSliderValue('sl3',sizeG,'tag-s3',' dp');setSliderValue('sl3-op',opG,'tag-s3-op','%');
+  setSliderValue('sl4',sizeT,'tag-s4',' dp');setSliderValue('sl4-op',opT,'tag-s4-op','%');
+  setSliderValue('sl5',sizeBar,'tag-s5',' dp');setSliderValue('sl5-op',opacityBar,'tag-s5-op','%');
+}
+function toggleAcc(id,arrId){safeCall('playSound');var e=$(id),a=$(arrId);e.classList.toggle('hidden');a.textContent=e.classList.contains('hidden')?'▼':'▲'}
+function setFilter(type,btn){
+  safeCall('playSound');
+  document.querySelectorAll('#filters button').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+  document.querySelectorAll('.standard-item').forEach(function(e){e.classList.toggle('hidden',type===2)});
+  document.querySelectorAll('.advanced-item').forEach(function(e){e.classList.toggle('hidden',type===1)});
+}
+function stepVal(id,step,key,tag,unit){
+  safeCall('playSound');
+  var e=$(id);e.value=Math.max(Number(e.min),Math.min(Number(e.max),Number(e.value)+step));
+  onSettingChange(key,e.value,tag,unit);
+}
+
+/* ===== Customize: icons ===== */
+/* Add every new icon filename here. The SAME file must exist in the APK assets/icons/ folder and in the GitHub repo icons/ folder. */
+var ICONS=[
+  'rex_cold.png',
+  'rex_eye_alt.png',
+  'rex_runner_start.png',
+  'icons8_angry_eye_100.png',
+  'icons8_arryn_house_100.png',
+  'icons8_attitude_64.png',
+  'icons8_baphomet_64.png',
+  'icons8_bill_cipher_128.png',
+  'icons8_clone_100.png',
+  'icons8_claude_ai_100.png',
+  'icons8_coins_100.png',
+  'icons8_cristiano_ronaldo_96.png',
+  'icons8_demon_100_1.png',
+  'icons8_demon_100_2.png',
+  'icons8_demon_100.png',
+  'icons8_demon_60_1.png',
+  'icons8_demon_60.png',
+  'icons8_demon_64_2.png',
+  'icons8_demon_64_1.png',
+  'icons8_demon_64.png',
+  'icons8_devil_64_1.png',
+  'icons8_devil_64.png',
+  'icons8_dont_starve_together_128.png',
+  'icons8_dragon_32.png',
+  'icons8_escape_64.png',
+  'icons8_explosion_100.png',
+  'icons8_eye_100.png',
+  'icons8_eye_protection_64.png',
+  'icons8_futurama_professor_farnsworth_100.png',
+  'icons8_gas_100.png',
+  'icons8_goalkeeper_96.png',
+  'icons8_glasses_100.png',
+  'icons8_illuminati_symbol_96.png',
+  'icons8_gorilla_64.png',
+  'icons8_gorilla_100.png',
+  'icons8_king_66.png',
+  'icons8_logan_paul_maverick_100.png',
+  'icons8_monarch_100.png',
+  'icons8_mask_66.png',
+  'icons8_pubg_64.png',
+  'icons8_slender_man_100.png',
+  'icons8_spartan_helmet_100.png',
+  'icons8_spawn_96.png',
+  'icons8_spider_man_new_128.png',
+  'icons8_spider_man_old_128.png',
+  'icons8_spy_100_1.png',
+  'icons8_the_dragon_team_100.png',
+  'icons8_third_eye_symbol_50.png',
+  'icons8_trollface_100.png',
+  'icons8_ufo_100.png',
+  'icons8_ufo_66.png',
+  'icons8_year_of_dragon_48.png',
+  'icons8_year_of_dragon_64.png',
+  'icons8_year_of_ox_100.png',
+  'rex_ai.png',
+  'rex_artifact.png',
+  'rex_bug.png',
+  'rex_chinese.png',
+  'rex_cool_alt.png',
+  'rex_devil_alt.png',
+  'rex_exercise.png',
+  'rex_explosion.png',
+  'rex_faint.png',
+  'rex_falling.png',
+  'rex_fire.png',
+  'rex_freeze_alt.png',
+  'rex_gamepad.png',
+  'rex_ghost_alt.png',
+  'rex_grenade.png',
+  'rex_iceberg.png',
+  'rex_gun_icon.png',
+  'rex_invisible.png',
+  'rex_look.png',
+  'rex_mines.png',
+  'rex_lucifer.png',
+  'rex_knight.png',
+  'rex_luck.png',
+  'rex_poison.png',
+  'rex_running.png',
+  'rex_sad_ghost.png',
+  'rex_portal_alt.png',
+  'rex_skull.png',
+  'rex_slippery.png',
+  'rex_slow_run.png',
+  'rex_smg.png',
+  'rex_sniper.png',
+  'rex_snowflake.png',
+  'rex_street_view.png',
+  'rex_teleport_alt.png',
+  'rex_track.png',
+  'rex_tree_alt.png',
+  'rex_tuxedo.png',
+  'rex_viking.png'
+];
+var ICON_DEFAULTS={Freeze:'rex_cold.png',Ghost:'rex_eye_alt.png',Teleport:'rex_runner_start.png'};
+var iconState={Freeze:ICON_DEFAULTS.Freeze,Ghost:ICON_DEFAULTS.Ghost,Teleport:ICON_DEFAULTS.Teleport};
+var czSlot='Freeze';
+function czRender(){
+  var s=$('cz-slots');s.innerHTML='';
+  ['Freeze','Ghost','Teleport'].forEach(function(n){
+    var d=document.createElement('div');d.className='cz-slot'+(n===czSlot?' active':'');
+    var im=document.createElement('img');im.src='icons/'+iconState[n];im.alt='';
+    d.appendChild(im);d.appendChild(document.createTextNode(n.toUpperCase()));
+    d.onclick=function(){czSlot=n;czRender()};s.appendChild(d);
+  });
+  var g=$('cz-grid');g.innerHTML='';
+  ICONS.forEach(function(f){
+    var d=document.createElement('div');d.className='cz-ico'+(iconState[czSlot]===f?' sel':'');
+    var im=document.createElement('img');im.src='icons/'+f;im.alt=f;d.appendChild(im);
+    d.onclick=function(){czPick(f)};g.appendChild(d);
+  });
+  $('cz-sel-name').textContent=czSlot.toUpperCase();
+}
+function czPick(f){
+  var ok=safeCall('setIcon',czSlot,f);
+  if(ok===false){return}
+  iconState[czSlot]=f;czRender();
+}
+function czLoad(){
+  ['Freeze','Ghost','Teleport'].forEach(function(n){
+    var v=safeCall('getIcon',n,ICON_DEFAULTS[n]);
+    if(typeof v==='string'&&v)iconState[n]=v;
+  });
+  czRender();
+}
+czRender();czLoad();
+
+/* ===== VPN routing target ===== */
+var curTarget=0;
+function renderTarget(){var n=document.querySelectorAll('#tgt .tgt-item');for(var i=0;i<n.length;i++)n[i].classList.toggle('active',i===curTarget)}
+function setTarget(i){safeCall('playSound');var ok=safeCall('setTarget',i);if(ok===false)return;curTarget=i;renderTarget()}
+function loadTarget(){var v=safeCall('getTarget');if(typeof v==='number'&&v>=0&&v<=2)curTarget=v;renderTarget()}
+renderTarget();loadTarget();
+</script>
+</body>
+</html>
